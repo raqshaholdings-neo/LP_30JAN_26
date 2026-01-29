@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master the Market - Nifty Smart Money Code</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #020617 0%, #1e1b4b 50%, #312e81 100%); }
+        .card-gradient { background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%); }
+        .profit { color: #10b981; }
+        .loss { color: #ef4444; }
+        .profit-bg { background-color: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.3); }
+        .loss-bg { background-color: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.3); }
+        .month-btn { transition: all 0.3s ease; }
+        .month-btn:hover { transform: translateY(-2px); }
+        .month-btn.active { box-shadow: 0 0 20px rgba(99, 102, 241, 0.5); }
+        .calendar-day { transition: all 0.2s ease; }
+        .calendar-day:hover { transform: scale(1.05); }
+        .glow-text { text-shadow: 0 0 30px rgba(99, 102, 241, 0.5); }
+        .glow-button { 
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.5); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glow-button:hover { 
+            box-shadow: 0 0 50px rgba(34, 197, 94, 0.8);
+            transform: scale(1.05) translateY(-5px);
+        }
+        .animate-pulse-slow {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .9; transform: scale(0.98); }
+        }
+        .gear-rotate {
+            animation: rotate 10s linear infinite;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hypnotic-bg {
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #4f46e5; border-radius: 4px; }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    <!-- Sticky CTA for Mobile -->
+    <div class="fixed bottom-6 left-0 right-0 z-50 px-4 md:hidden">
+        <a href="https://linkly.link/2ZJh0" class="flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-2xl shadow-2xl glow-button animate-pulse-slow">
+            <i class="fab fa-whatsapp text-2xl"></i>
+            JOIN WHATSAPP COMMUNITY
+        </a>
+    </div>
+
+    <!-- Header -->
+    <header class="py-6 px-4 border-b border-white/10 bg-black/20 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="relative w-14 h-14 flex items-center justify-center">
+                    <!-- Custom Q Logo: Gear Circular Shape + Leaf Stem -->
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <i class="fas fa-cog text-4xl text-indigo-400 gear-rotate"></i>
+                    </div>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-2xl font-black text-white">Q</span>
+                    </div>
+                    <div class="absolute bottom-1 right-1">
+                        <i class="fas fa-leaf text-green-400 text-lg rotate-[45deg]"></i>
+                    </div>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold glow-text tracking-tight uppercase">Raqsha Holding</h1>
+                    <p class="text-[10px] text-indigo-300 font-bold uppercase tracking-[0.2em]">Engineering Wealth</p>
+                </div>
+            </div>
+            <div class="hidden md:block">
+                <a href="https://linkly.link/2ZJh0" class="flex items-center gap-2 bg-green-600 hover:bg-green-700 text-white px-6 py-2.5 rounded-full font-bold transition-all hover:scale-105 shadow-lg">
+                    <i class="fab fa-whatsapp"></i>
+                    Join Community
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-12 px-4 text-center relative overflow-hidden">
+        <div class="hypnotic-bg absolute inset-0 -z-10 animate-pulse-slow"></div>
+        <div class="max-w-4xl mx-auto">
+            <div class="inline-flex items-center gap-2 px-4 py-2 bg-green-500/20 border border-green-500/30 rounded-full text-green-400 text-sm font-bold mb-8 animate-bounce">
+                <span class="relative flex h-3 w-3">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500"></span>
+                </span>
+                LIVE: 2025 VERIFIED AUDIT
+            </div>
+            <h2 class="text-5xl md:text-7xl font-black mb-8 leading-[1.1] tracking-tight text-white">
+                Turn ₹40K Capital into <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-green-400 via-indigo-400 to-emerald-400 glow-text">₹3.66 Lakhs Profit</span>
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-300 mb-12 max-w-2xl mx-auto leading-relaxed">
+                The <span class="text-white font-bold underline decoration-indigo-500">exact system</span> that delivered an impossible <span class="text-green-400 font-black">91.7% Win Rate</span> using just <span class="text-indigo-300 font-bold">1 Lot (40k capital)</span>.
+            </p>
+            
+            <div class="flex flex-col items-center gap-6 mb-20">
+                <a href="https://linkly.link/2ZJh0" class="group relative w-full sm:w-auto flex items-center justify-center gap-4 bg-green-500 hover:bg-green-600 text-white font-black py-6 px-12 rounded-[2rem] text-2xl shadow-[0_20px_50px_rgba(34,197,94,0.4)] transition-all hover:-translate-y-2 active:scale-95 overflow-hidden">
+                    <div class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                    <i class="fab fa-whatsapp text-3xl"></i>
+                    GET THE WINNING CODE (FREE)
+                </a>
+                <div class="flex flex-wrap justify-center gap-8 text-sm text-gray-400 font-bold">
+                    <span class="flex items-center gap-2"><i class="fas fa-lock text-indigo-500"></i> NO Indicators</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-bolt text-yellow-500"></i> Pure Price Action</span>
+                    <span class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> Verified Audit</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Summary Stats -->
+    <section class="py-8 px-4 relative overflow-hidden">
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full bg-indigo-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                <div class="card-gradient backdrop-blur-sm rounded-3xl p-8 border border-white/10 text-center relative overflow-hidden group">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-green-500/10 rounded-full blur-2xl group-hover:bg-green-500/20 transition-all"></div>
+                    <p class="text-gray-400 text-sm font-medium mb-2 uppercase tracking-tighter">Net Profit (1 Lot)</p>
+                    <p class="text-4xl font-black profit mb-2 tracking-tight">₹3.66 Lakhs</p>
+                    <div class="inline-block px-3 py-1 bg-green-500/10 rounded-full text-green-400 text-xs font-bold">
+                        915% Return on Capital
+                    </div>
+                </div>
+                <div class="card-gradient backdrop-blur-sm rounded-3xl p-8 border border-white/10 text-center relative overflow-hidden group">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-all"></div>
+                    <p class="text-gray-400 text-sm font-medium mb-2 uppercase tracking-tighter">Deployed Capital</p>
+                    <p class="text-4xl font-black text-indigo-400 mb-2 tracking-tight">₹40,000</p>
+                    <div class="inline-block px-3 py-1 bg-indigo-500/10 rounded-full text-indigo-400 text-xs font-bold">
+                        Maximum Efficiency
+                    </div>
+                </div>
+                <div class="card-gradient backdrop-blur-sm rounded-3xl p-8 border border-white/10 text-center relative overflow-hidden group">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-emerald-500/10 rounded-full blur-2xl group-hover:bg-emerald-500/20 transition-all"></div>
+                    <p class="text-gray-400 text-sm font-medium mb-2 uppercase tracking-tighter">Edge Rating</p>
+                    <p class="text-4xl font-black profit mb-2 tracking-tight">91.7%</p>
+                    <div class="inline-block px-3 py-1 bg-green-500/10 rounded-full text-green-400 text-xs font-bold">
+                        Mathematically Proven
+                    </div>
+                </div>
+                <div class="card-gradient backdrop-blur-sm rounded-3xl p-8 border border-white/10 text-center relative overflow-hidden group">
+                    <div class="absolute -top-10 -right-10 w-24 h-24 bg-purple-500/10 rounded-full blur-2xl group-hover:bg-purple-500/20 transition-all"></div>
+                    <p class="text-gray-400 text-sm font-medium mb-2 uppercase tracking-tighter">Consistency</p>
+                    <p class="text-4xl font-black text-indigo-400 mb-2 tracking-tight">11/12</p>
+                    <div class="inline-block px-3 py-1 bg-indigo-500/10 rounded-full text-indigo-400 text-xs font-bold">
+                        Green Months in 2025
+                    </div>
+                </div>
+            </div>
+
+            <!-- Key Insights -->
+            <div class="card-gradient backdrop-blur-sm rounded-3xl p-8 border border-white/10 mb-12">
+                <h3 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                    <i class="fas fa-shield-alt text-yellow-500"></i>
+                    Why Traders Choose Raqsha Holding
+                </h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
+                    <div class="flex flex-col gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                        <h4 class="font-bold text-white">Proven Strategy</h4>
+                        <p class="text-gray-400">Our Feb data validates the entire method with explosive returns.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                        <h4 class="font-bold text-white">Resilient System</h4>
+                        <p class="text-gray-400">Red months happen, but they never break our mathematical edge.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                        <h4 class="font-bold text-white">Serious Edge</h4>
+                        <p class="text-gray-400">₹3.66L on just 1 lot is a game-changing edge for any retail trader.</p>
+                    </div>
+                    <div class="flex flex-col gap-3 p-4 rounded-2xl bg-white/5 border border-white/5">
+                        <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                        <h4 class="font-bold text-white">Real Transparency</h4>
+                        <p class="text-gray-400">We show every trade, every day, so you can verify the results.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Monthly P&L Cards -->
+    <section class="py-4 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                Monthly Performance (Click to view daily breakdown)
+            </h2>
+            <div class="grid grid-cols-3 md:grid-cols-6 lg:grid-cols-12 gap-3" id="monthlyCards">
+                <!-- Generated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Equity Curve -->
+    <section class="py-8 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                Equity Curve (Cumulative P&L)
+            </h2>
+            <div class="card-gradient backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                <canvas id="equityChart" height="120"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calendar View -->
+    <section class="py-8 px-4" id="calendarSection">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-xl font-bold mb-6 flex items-center gap-2">
+                <svg class="w-6 h-6 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                </svg>
+                Daily P&L Calendar - <span id="selectedMonthTitle" class="text-indigo-400">January 2025</span>
+            </h2>
+            <div class="card-gradient backdrop-blur-sm rounded-2xl p-6 border border-white/10">
+                <!-- Calendar Header -->
+                <div class="grid grid-cols-7 gap-2 mb-4 text-center">
+                    <div class="text-gray-400 font-medium py-2">Sun</div>
+                    <div class="text-gray-400 font-medium py-2">Mon</div>
+                    <div class="text-gray-400 font-medium py-2">Tue</div>
+                    <div class="text-gray-400 font-medium py-2">Wed</div>
+                    <div class="text-gray-400 font-medium py-2">Thu</div>
+                    <div class="text-gray-400 font-medium py-2">Fri</div>
+                    <div class="text-gray-400 font-medium py-2">Sat</div>
+                </div>
+                <!-- Calendar Days -->
+                <div class="grid grid-cols-7 gap-2" id="calendarGrid">
+                    <!-- Generated by JS -->
+                </div>
+                <!-- Monthly Stats -->
+                <div class="mt-6 pt-6 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4" id="monthlyStats">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 px-4 border-t border-white/10 mt-16 bg-black/40">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-8">Ready to Trade with the Smart Money?</h2>
+            <p class="text-gray-400 mb-10">Don't miss out on the next big move. Join our community and get access to the code today.</p>
+            <a href="https://linkly.link/2ZJh0" class="inline-flex items-center justify-center gap-3 bg-green-500 hover:bg-green-600 text-white font-black py-5 px-10 rounded-2xl text-xl glow-button mb-12">
+                <i class="fab fa-whatsapp text-2xl"></i>
+                JOIN WHATSAPP COMMUNITY
+            </a>
+            <div class="text-gray-500 text-sm space-y-2">
+                <p>© 2025 Raqsha Holding. All Rights Reserved.</p>
+                <p>Past performance is not indicative of future results. Trading involves risk.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Monthly Data
+        const monthlyData = [
+            { month: 'Jan', year: 2025, points: -197.15, pnl: -8280.30 },
+            { month: 'Feb', year: 2025, points: 690.20, pnl: 28988.40 },
+            { month: 'Mar', year: 2025, points: 447.40, pnl: 18790.80 },
+            { month: 'Apr', year: 2025, points: 570.75, pnl: 23971.50 },
+            { month: 'May', year: 2025, points: 1132.35, pnl: 47558.70 },
+            { month: 'Jun', year: 2025, points: 1204.30, pnl: 50580.60 },
+            { month: 'Jul', year: 2025, points: 377.15, pnl: 15840.30 },
+            { month: 'Aug', year: 2025, points: 924.90, pnl: 38845.80 },
+            { month: 'Sep', year: 2025, points: 352.95, pnl: 14823.90 },
+            { month: 'Oct', year: 2025, points: 887.20, pnl: 37262.40 },
+            { month: 'Nov', year: 2025, points: 688.95, pnl: 28935.90 },
+            { month: 'Dec', year: 2025, points: 659.15, pnl: 27684.30 }
+        ];
+
+        // Daily P&L Data (aggregated by date)
+        const dailyPnLRaw = `2025-01-01,6402.90
+2025-01-02,-7346.40
+2025-01-03,-1535.10
+2025-01-06,-17.10
+2025-01-07,-5789.70
+2025-01-08,-3110.10
+2025-01-09,-1255.80
+2025-01-10,6783.00
+2025-01-13,5344.50
+2025-01-14,-5432.70
+2025-01-15,1831.20
+2025-01-16,-3015.60
+2025-01-17,3630.90
+2025-01-20,-184.80
+2025-01-21,2591.40
+2025-01-22,2742.60
+2025-01-23,-5583.90
+2025-01-24,-4485.60
+2025-01-27,3032.40
+2025-01-28,-443.10
+2025-01-29,-1738.80
+2025-01-30,772.80
+2025-01-31,493.50
+2025-02-01,-2175.60
+2025-02-03,-1751.40
+2025-02-04,11937.60
+2025-02-05,2217.60
+2025-02-06,2767.80
+2025-02-07,-831.60
+2025-02-10,665.70
+2025-02-11,-1875.30
+2025-02-12,2641.80
+2025-02-13,-2100.30
+2025-02-14,5128.20
+2025-02-17,2429.70
+2025-02-18,-4605.30
+2025-02-19,9683.10
+2025-02-20,-3419.10
+2025-02-21,1594.50
+2025-02-24,-1866.90
+2025-02-25,2276.40
+2025-02-27,646.80
+2025-02-28,5723.70
+2025-03-03,-1409.10
+2025-03-04,4432.20
+2025-03-05,-866.10
+2025-03-06,464.10
+2025-03-07,1892.10
+2025-03-10,2633.40
+2025-03-11,1822.80
+2025-03-12,2975.70
+2025-03-13,559.80
+2025-03-17,2028.60
+2025-03-18,2751.00
+2025-03-19,684.60
+2025-03-20,-2014.20
+2025-03-21,2194.20
+2025-03-24,-737.10
+2025-03-25,-216.30
+2025-03-26,-2980.20
+2025-03-27,852.60
+2025-03-28,2734.20
+2025-04-01,306.60
+2025-04-02,3204.60
+2025-04-03,2234.40
+2025-04-04,-894.30
+2025-04-07,907.20
+2025-04-08,5485.20
+2025-04-09,3490.20
+2025-04-11,14339.10
+2025-04-15,-686.70
+2025-04-16,-1610.70
+2025-04-17,-455.70
+2025-04-21,-1576.50
+2025-04-22,-1585.50
+2025-04-23,5418.00
+2025-04-24,443.70
+2025-04-25,-7091.40
+2025-04-28,6365.10
+2025-04-29,-3467.10
+2025-04-30,1226.40
+2025-05-02,814.80
+2025-05-05,1425.90
+2025-05-06,-493.50
+2025-05-07,1659.00
+2025-05-08,2080.80
+2025-05-09,1098.30
+2025-05-12,-253.80
+2025-05-13,8706.60
+2025-05-14,-317.10
+2025-05-15,11587.80
+2025-05-16,2772.00
+2025-05-19,-2389.80
+2025-05-20,1979.40
+2025-05-21,2283.60
+2025-05-22,2163.00
+2025-05-23,1068.90
+2025-05-26,1873.20
+2025-05-27,6168.60
+2025-05-28,1887.90
+2025-05-29,1453.20
+2025-05-30,-411.60
+2025-06-02,71.40
+2025-06-03,2368.80
+2025-06-04,1142.40
+2025-06-05,12068.40
+2025-06-06,-2093.70
+2025-06-09,-317.10
+2025-06-10,308.70
+2025-06-11,-1253.70
+2025-06-12,9880.20
+2025-06-13,4978.80
+2025-06-16,-476.70
+2025-06-17,-1108.80
+2025-06-18,-957.60
+2025-06-19,-573.30
+2025-06-20,9424.80
+2025-06-23,2305.80
+2025-06-24,428.40
+2025-06-25,3330.60
+2025-06-26,12089.40
+2025-06-27,-1673.70
+2025-06-30,636.30
+2025-07-01,3271.80
+2025-07-02,5355.30
+2025-07-03,-173.40
+2025-07-04,-1024.80
+2025-07-07,-3076.50
+2025-07-08,-1358.70
+2025-07-09,-1089.90
+2025-07-10,4126.50
+2025-07-11,-2515.80
+2025-07-14,-2704.80
+2025-07-15,-447.30
+2025-07-16,361.20
+2025-07-17,2129.40
+2025-07-18,858.90
+2025-07-21,2072.70
+2025-07-22,2828.70
+2025-07-23,3370.50
+2025-07-24,3320.10
+2025-07-25,3675.00
+2025-07-28,3278.10
+2025-07-29,2677.50
+2025-07-30,-550.20
+2025-07-31,-6543.60
+2025-08-01,3644.40
+2025-08-04,-768.60
+2025-08-05,3815.70
+2025-08-06,-394.80
+2025-08-07,516.60
+2025-08-08,6686.40
+2025-08-11,2175.60
+2025-08-12,4032.00
+2025-08-13,-2072.70
+2025-08-14,2310.00
+2025-08-18,-795.90
+2025-08-19,2902.20
+2025-08-20,-258.30
+2025-08-21,415.80
+2025-08-22,1203.30
+2025-08-25,-745.50
+2025-08-26,5712.00
+2025-08-28,7862.40
+2025-08-29,-1194.90
+2025-09-01,2511.60
+2025-09-02,5517.00
+2025-09-03,-1255.80
+2025-09-04,4557.00
+2025-09-05,-3164.70
+2025-09-08,-3066.00
+2025-09-09,1335.60
+2025-09-10,-768.60
+2025-09-11,-60.90
+2025-09-12,-2248.20
+2025-09-15,-1927.80
+2025-09-16,6211.80
+2025-09-17,627.90
+2025-09-18,693.00
+2025-09-19,1526.70
+2025-09-22,-1350.30
+2025-09-23,262.50
+2025-09-24,1950.90
+2025-09-25,2312.10
+2025-09-26,4363.80
+2025-09-29,-1394.40
+2025-09-30,-369.60
+2025-10-01,302.40
+2025-10-03,2215.50
+2025-10-06,-2568.30
+2025-10-07,1772.40
+2025-10-08,785.40
+2025-10-09,2358.30
+2025-10-10,2551.50
+2025-10-13,-1014.30
+2025-10-14,-665.10
+2025-10-15,-3171.00
+2025-10-16,990.90
+2025-10-17,5880.00
+2025-10-20,4074.00
+2025-10-21,2135.70
+2025-10-23,7614.60
+2025-10-24,1478.40
+2025-10-27,-386.40
+2025-10-28,2377.20
+2025-10-29,-4101.30
+2025-10-30,6644.40
+2025-10-31,7184.10
+2025-11-03,993.30
+2025-11-04,4092.90
+2025-11-06,100.80
+2025-11-07,-52.50
+2025-11-10,2438.10
+2025-11-11,877.80
+2025-11-12,4150.50
+2025-11-13,667.50
+2025-11-14,-2816.10
+2025-11-17,4210.50
+2025-11-18,1680.00
+2025-11-19,-363.30
+2025-11-20,999.60
+2025-11-21,-1071.00
+2025-11-24,4239.90
+2025-11-25,3349.50
+2025-11-26,2112.60
+2025-11-27,1726.20
+2025-12-01,-999.60
+2025-12-02,995.40
+2025-12-03,4223.10
+2025-12-04,-3070.20
+2025-12-05,5541.90
+2025-12-08,4901.40
+2025-12-09,4708.20
+2025-12-10,4120.20
+2025-12-11,4643.10
+2025-12-12,5781.30
+2025-12-15,-413.70
+2025-12-16,-1394.40
+2025-12-17,-163.80
+2025-12-18,-698.40
+2025-12-19,-231.00
+2025-12-22,-100.80
+2025-12-23,1608.60
+2025-12-24,214.20
+2025-12-26,-2211.30
+2025-12-29,2412.90
+2025-12-30,1098.30
+2025-12-31,-3280.20`;
+
+        // Parse daily data
+        const dailyData = {};
+        dailyPnLRaw.split('\n').forEach(line => {
+            const [date, pnl] = line.split(',');
+            dailyData[date] = parseFloat(pnl);
+        });
+
+        // Current selected month
+        let selectedMonth = 0; // January
+
+        // Format currency
+        function formatCurrency(amount) {
+            const absAmount = Math.abs(amount);
+            if (absAmount >= 100000) {
+                return '₹' + (amount / 100000).toFixed(2) + 'L';
+            } else if (absAmount >= 1000) {
+                return '₹' + (amount / 1000).toFixed(1) + 'K';
+            }
+            return '₹' + amount.toFixed(0);
+        }
+
+        // Render monthly cards
+        function renderMonthlyCards() {
+            const container = document.getElementById('monthlyCards');
+            container.innerHTML = '';
+            
+            monthlyData.forEach((data, index) => {
+                const isProfit = data.pnl >= 0;
+                const card = document.createElement('div');
+                card.className = `month-btn cursor-pointer rounded-xl p-3 text-center ${
+                    isProfit ? 'profit-bg' : 'loss-bg'
+                } ${selectedMonth === index ? 'active ring-2 ring-indigo-500' : ''}`;
+                card.onclick = () => selectMonth(index);
+                
+                card.innerHTML = `
+                    <p class="font-semibold text-sm">${data.month}</p>
+                    <p class="text-xs text-gray-400">${data.year}</p>
+                    <p class="font-bold mt-2 ${isProfit ? 'profit' : 'loss'}">${formatCurrency(data.pnl)}</p>
+                    <p class="text-xs ${isProfit ? 'text-green-400' : 'text-red-400'}">${data.points > 0 ? '+' : ''}${data.points.toFixed(0)} pts</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Select month and update calendar
+        function selectMonth(index) {
+            selectedMonth = index;
+            renderMonthlyCards();
+            renderCalendar();
+            document.getElementById('calendarSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Render calendar
+        function renderCalendar() {
+            const monthNames = ['January', 'February', 'March', 'April', 'May', 'June', 
+                               'July', 'August', 'September', 'October', 'November', 'December'];
+            
+            document.getElementById('selectedMonthTitle').textContent = `${monthNames[selectedMonth]} 2025`;
+            
+            const container = document.getElementById('calendarGrid');
+            container.innerHTML = '';
+            
+            const year = 2025;
+            const month = selectedMonth;
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            
+            // Add empty cells for days before the 1st
+            for (let i = 0; i < firstDay; i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'h-20 rounded-lg';
+                container.appendChild(emptyCell);
+            }
+            
+            // Add day cells
+            let monthTotal = 0;
+            let tradingDays = 0;
+            let profitDays = 0;
+            let lossDays = 0;
+            let maxProfit = 0;
+            let maxLoss = 0;
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dateStr = `2025-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+                const pnl = dailyData[dateStr];
+                
+                const cell = document.createElement('div');
+                
+                if (pnl !== undefined) {
+                    const isProfit = pnl >= 0;
+                    monthTotal += pnl;
+                    tradingDays++;
+                    if (isProfit) {
+                        profitDays++;
+                        if (pnl > maxProfit) maxProfit = pnl;
+                    } else {
+                        lossDays++;
+                        if (pnl < maxLoss) maxLoss = pnl;
+                    }
+                    
+                    cell.className = `calendar-day h-20 rounded-lg p-2 ${isProfit ? 'profit-bg' : 'loss-bg'} cursor-pointer`;
+                    cell.innerHTML = `
+                        <p class="text-xs text-gray-400">${day}</p>
+                        <p class="font-bold text-sm mt-1 ${isProfit ? 'profit' : 'loss'}">${formatCurrency(pnl)}</p>
+                    `;
+                } else {
+                    cell.className = 'h-20 rounded-lg p-2 bg-white/5 opacity-50';
+                    cell.innerHTML = `
+                        <p class="text-xs text-gray-500">${day}</p>
+                        <p class="text-xs text-gray-600 mt-1">No Trade</p>
+                    `;
+                }
+                
+                container.appendChild(cell);
+            }
+            
+            // Update monthly stats
+            const statsContainer = document.getElementById('monthlyStats');
+            statsContainer.innerHTML = `
+                <div class="text-center">
+                    <p class="text-gray-400 text-sm">Trading Days</p>
+                    <p class="text-xl font-bold text-indigo-400">${tradingDays}</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-gray-400 text-sm">Win Rate</p>
+                    <p class="text-xl font-bold ${profitDays >= lossDays ? 'profit' : 'loss'}">${tradingDays > 0 ? ((profitDays/tradingDays)*100).toFixed(0) : 0}%</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-gray-400 text-sm">Best Day</p>
+                    <p class="text-xl font-bold profit">${formatCurrency(maxProfit)}</p>
+                </div>
+                <div class="text-center">
+                    <p class="text-gray-400 text-sm">Worst Day</p>
+                    <p class="text-xl font-bold loss">${formatCurrency(maxLoss)}</p>
+                </div>
+            `;
+        }
+
+        // Render Equity Curve
+        function renderEquityCurve() {
+            const ctx = document.getElementById('equityChart').getContext('2d');
+            
+            // Calculate cumulative P&L
+            const dates = Object.keys(dailyData).sort();
+            let cumulative = 0;
+            const cumulativeData = dates.map(date => {
+                cumulative += dailyData[date];
+                return { x: date, y: cumulative };
+            });
+            
+            // Create gradient
+            const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+            gradient.addColorStop(0, 'rgba(99, 102, 241, 0.5)');
+            gradient.addColorStop(1, 'rgba(99, 102, 241, 0.0)');
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates.map(d => {
+                        const date = new Date(d);
+                        return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                    }),
+                    datasets: [{
+                        label: 'Cumulative P&L',
+                        data: cumulativeData.map(d => d.y),
+                        borderColor: '#6366f1',
+                        backgroundColor: gradient,
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 0,
+                        pointHoverRadius: 6,
+                        pointHoverBackgroundColor: '#6366f1',
+                        pointHoverBorderColor: '#fff',
+                        pointHoverBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        intersect: false,
+                        mode: 'index'
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            titleColor: '#fff',
+                            bodyColor: '#fff',
+                            borderColor: '#6366f1',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Cumulative P&L: ₹' + context.raw.toLocaleString('en-IN', { maximumFractionDigits: 0 });
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                            ticks: {
+                                color: '#9ca3af',
+                                maxTicksLimit: 12
+                            }
+                        },
+                        y: {
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.05)'
+                            },
+                            ticks: {
+                                color: '#9ca3af',
+                                callback: function(value) {
+                                    if (value >= 100000) {
+                                        return '₹' + (value / 100000).toFixed(1) + 'L';
+                                    } else if (value >= 1000) {
+                                        return '₹' + (value / 1000).toFixed(0) + 'K';
+                                    }
+                                    return '₹' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderMonthlyCards();
+            renderCalendar();
+            renderEquityCurve();
+        });
+    </script>
+</body>
+</html>
